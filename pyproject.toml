@@ -1,0 +1,29 @@
+[project]
+name = "github-mcp-server"
+version = "0.1.0"
+description = "A small, safe GitHub MCP server (read-first, confirm-before-write) with a tool-selection eval harness."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=2.3,<3",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+anthropic = ["anthropic>=0.40"]
+
+[project.scripts]
+github-mcp-server = "github_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/github_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

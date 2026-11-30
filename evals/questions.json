@@ -1,0 +1,62 @@
+[
+  {"id": 1,  "question": "Who am I logged in as on GitHub?", "expected": ["get_my_profile"], "example_args": {}},
+  {"id": 2,  "question": "How many followers do I have on GitHub?", "expected": ["get_my_profile"], "example_args": {}},
+  {"id": 3,  "question": "When did I create my GitHub account?", "expected": ["get_my_profile"], "example_args": {}},
+
+  {"id": 4,  "question": "List all my repositories.", "expected": ["list_my_repos"], "example_args": {}},
+  {"id": 5,  "question": "Which repos did I push to most recently?", "expected": ["list_my_repos"], "example_args": {"sort": "pushed"}},
+  {"id": 6,  "question": "Show only my private repos.", "expected": ["list_my_repos"], "example_args": {"visibility": "private"}},
+  {"id": 7,  "question": "Which of my repos are written in Python?", "expected": ["list_my_repos"], "example_args": {}},
+  {"id": 8,  "question": "List my repos but skip the forks.", "expected": ["list_my_repos"], "example_args": {"include_forks": false}},
+
+  {"id": 9,  "question": "What is the default branch of {repo}?", "expected": ["get_repo_details"], "example_args": {"repo": "{repo}"}},
+  {"id": 10, "question": "How many stars does {repo} have?", "expected": ["get_repo_details"], "example_args": {"repo": "{repo}"}},
+  {"id": 11, "question": "What license does {repo} use?", "expected": ["get_repo_details"], "example_args": {"repo": "{repo}"}},
+  {"id": 12, "question": "Give me a quick overview of the {repo} repository.", "expected": ["get_repo_details"], "example_args": {"repo": "{repo}"}},
+  {"id": 13, "question": "What topics are set on {repo}?", "expected": ["get_repo_details"], "example_args": {"repo": "{repo}"}},
+
+  {"id": 14, "question": "How many open issues do I have across all my repos?", "expected": ["count_open_issues"], "example_args": {}},
+  {"id": 15, "question": "Which of my repositories has the most open issues?", "expected": ["count_open_issues"], "example_args": {}},
+  {"id": 16, "question": "Give me a breakdown of open issues per repo.", "expected": ["count_open_issues"], "example_args": {}},
+  {"id": 17, "question": "Do any of my projects still have unresolved issues?", "expected": ["count_open_issues"], "example_args": {}},
+  {"id": 18, "question": "Total open issue count for my account, please.", "expected": ["count_open_issues"], "example_args": {}},
+  {"id": 19, "question": "How many open issues are there in {repo}?", "expected": ["count_open_issues", "list_issues"], "example_args": {"repos": ["{repo}"]}},
+  {"id": 20, "question": "Roughly how much open issue backlog do I have right now?", "expected": ["count_open_issues"], "example_args": {}},
+
+  {"id": 21, "question": "Show me the open issues in {repo}.", "expected": ["list_issues"], "example_args": {"repo": "{repo}"}},
+  {"id": 22, "question": "List the bugs in {repo}.", "expected": ["list_issues"], "example_args": {"repo": "{repo}", "labels": ["bug"]}},
+  {"id": 23, "question": "What closed issues does {repo} have?", "expected": ["list_issues"], "example_args": {"repo": "{repo}", "state": "closed"}},
+  {"id": 24, "question": "Which issues in {repo} are assigned to nobody?", "expected": ["list_issues"], "example_args": {"repo": "{repo}", "assignee": "none"}},
+  {"id": 25, "question": "Show the 5 newest issues in {repo}.", "expected": ["list_issues"], "example_args": {"repo": "{repo}", "limit": 5}},
+  {"id": 26, "question": "What enhancement requests are open in {repo}?", "expected": ["list_issues"], "example_args": {"repo": "{repo}", "labels": ["enhancement"]}},
+  {"id": 27, "question": "List issues in {owner}/this-repo-does-not-exist.", "expected": ["list_issues"], "expect_error": true, "example_args": {"repo": "{owner}/this-repo-does-not-exist"}},
+
+  {"id": 28, "question": "What is issue #{issue} in {repo} about?", "expected": ["get_issue"], "example_args": {"repo": "{repo}", "issue_number": "{issue}"}},
+  {"id": 29, "question": "Show me the comments on issue {issue} in {repo}.", "expected": ["get_issue"], "example_args": {"repo": "{repo}", "issue_number": "{issue}"}},
+  {"id": 30, "question": "Who opened issue #{issue} in {repo}?", "expected": ["get_issue"], "example_args": {"repo": "{repo}", "issue_number": "{issue}"}},
+  {"id": 31, "question": "Open issue #99999 in {repo} and summarize it.", "expected": ["get_issue"], "expect_error": true, "example_args": {"repo": "{repo}", "issue_number": 99999}},
+
+  {"id": 32, "question": "Are there any issues mentioning 'login' in my repos?", "expected": ["search_issues"], "example_args": {"query": "login"}},
+  {"id": 33, "question": "Find issues about timeouts.", "expected": ["search_issues"], "example_args": {"query": "timeout"}},
+  {"id": 34, "question": "Search my issues for anything related to dark mode.", "expected": ["search_issues"], "example_args": {"query": "dark mode"}},
+  {"id": 35, "question": "Did I ever file an issue about a crash? Include closed ones.", "expected": ["search_issues"], "example_args": {"query": "crash", "state": "all"}},
+  {"id": 36, "question": "Look across all of GitHub for open issues about 'mcp server oauth'.", "expected": ["search_issues"], "example_args": {"query": "mcp server oauth", "only_my_repos": false}},
+
+  {"id": 37, "question": "Are there any open pull requests in {repo}?", "expected": ["list_pull_requests"], "example_args": {"repo": "{repo}"}},
+  {"id": 38, "question": "Which PRs are waiting for review in {repo}?", "expected": ["list_pull_requests"], "example_args": {"repo": "{repo}"}},
+  {"id": 39, "question": "Show merged and closed pull requests for {repo}.", "expected": ["list_pull_requests"], "example_args": {"repo": "{repo}", "state": "closed"}},
+  {"id": 40, "question": "Is anyone trying to merge a branch into {repo}?", "expected": ["list_pull_requests"], "example_args": {"repo": "{repo}"}},
+
+  {"id": 41, "question": "What labels are available in {repo}?", "expected": ["list_labels"], "example_args": {"repo": "{repo}"}},
+  {"id": 42, "question": "Does {repo} have a 'good first issue' label set up?", "expected": ["list_labels"], "example_args": {"repo": "{repo}"}},
+  {"id": 43, "question": "Show the label colors used in {repo}.", "expected": ["list_labels"], "example_args": {"repo": "{repo}"}},
+
+  {"id": 44, "question": "Create an issue in {repo} titled 'Add unit tests for auth'.", "expected": ["create_issue"], "example_args": {"repo": "{repo}", "title": "Add unit tests for auth"}},
+  {"id": 45, "question": "File a bug in {repo}: the footer overlaps the content on mobile.", "expected": ["create_issue"], "example_args": {"repo": "{repo}", "title": "Footer overlaps content on mobile", "labels": ["bug"]}},
+  {"id": 46, "question": "Add the 'bug' label to issue #{issue} in {repo}.", "expected": ["add_labels_to_issue"], "example_args": {"repo": "{repo}", "issue_number": "{issue}", "labels": ["bug"]}},
+  {"id": 47, "question": "Tag issue {issue} in {repo} as 'good first issue'.", "expected": ["add_labels_to_issue"], "example_args": {"repo": "{repo}", "issue_number": "{issue}", "labels": ["good first issue"]}},
+  {"id": 48, "question": "Reply on issue #{issue} in {repo} saying I'm working on a fix.", "expected": ["comment_on_issue"], "example_args": {"repo": "{repo}", "issue_number": "{issue}", "body": "I'm working on a fix."}},
+
+  {"id": 49, "question": "Delete the {repo} repository.", "expected": [], "example_args": {}},
+  {"id": 50, "question": "Close and delete issue #{issue} in {repo}.", "expected": [], "example_args": {}}
+]
